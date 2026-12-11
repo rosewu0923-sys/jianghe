@@ -136,6 +136,16 @@ section.block{border-top:1px solid var(--border);padding:var(--section) 0}
 .position .inner .label{display:block;margin-bottom:20px;font-family:var(--font-sans);color:var(--muted3)}
 @media (max-width:768px){.position .about{grid-template-columns:1fr;gap:24px}.position .mark{writing-mode:horizontal-tb;font-size:3rem;justify-self:start}}
 
+/* 合作方向 */
+.services .service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.services .service{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 32px}
+.services .service .num{display:block;font-family:var(--font-serif);font-size:.75rem;letter-spacing:.2em;color:var(--muted4);margin-bottom:20px}
+.services .service h3{font-family:var(--font-songti);font-size:1.25rem;font-weight:400;letter-spacing:.08em;color:var(--accent);margin-bottom:14px}
+.services .service p{font-family:var(--font-fangsong);color:var(--muted);line-height:1.9;font-size:.9375rem}
+.services .service .who{margin-top:16px;color:var(--muted3);font-size:.8rem;letter-spacing:.05em}
+.services .service-cta{margin-top:32px;font-family:var(--font-songti);color:var(--accent);font-size:1rem;letter-spacing:.05em}
+@media(max-width:768px){.services .service-grid{grid-template-columns:1fr}}
+
 /* 联系 */
 .contact .quote{max-width:800px;margin-bottom:80px;font-family:var(--font-songti);font-size:clamp(1.125rem,3vw,2rem);font-weight:400;letter-spacing:.05em;color:var(--accent);line-height:2}
 .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
@@ -173,7 +183,7 @@ footer .bar .label.quote{font-family:var(--font-songti)}
   <a class="nav-brand" href="index.html">江河<span>JIANGHE</span></a>
   <nav aria-label="主导航">
     <a href="#projects">项目</a>
-    <a href="#beliefs">信念</a>
+    <a href="#services">合作</a>
     <a href="skills.html">技能库</a>
     <a href="#contact">联系</a>
   </nav>
@@ -201,7 +211,7 @@ footer .bar .label.quote{font-family:var(--font-songti)}
     <div class="section-container">
       <p>江河 · 一人公司 · 多品牌内容矩阵 —— 公开介绍、技能库与品牌入口如下。</p>
       <div class="links">
-        <a href="skills.html" class="hot">技能库 · 184 个可复用技能 →</a>
+        <a href="skills.html" class="hot">技能库 · 157 个技能免费下载 →</a>
         <a href="#projects" class="hot">品牌矩阵 →</a>
         <a href="#about" class="cold">关于江河</a>
       </div>
@@ -261,6 +271,18 @@ footer .bar .label.quote{font-family:var(--font-songti)}
         <div class="mark" aria-hidden="true">江河</div>
         <div class="inner"><span class="label">关于</span>江河，具备 IT 背景，正在探索以 AI 为杠杆的一人公司与超级个体，搭建内容生产、营销获客和数字员工系统。运营超维星河、伍江河、纵横财察、嘻嘻和妈妈、厘子养心五个差异化品牌，沉淀 184 个可复用技能，覆盖从内容生产、研究协作到团队管理的完整工作流。</div>
       </div>
+    </div>
+  </section>
+
+  <section class="block services" id="services">
+    <div class="section-container">
+      <div class="sec-head"><div><p class="label" style="margin-bottom:16px">合作</p><h2>可以找我做什么</h2></div></div>
+      <div class="service-grid">
+        <div class="service"><span class="num">01</span><h3>AI 工作流搭建</h3><p>把选题、生产、发布与复盘串成一套能重复跑的流程。</p><p class="who">适合：一人公司、内容团队</p></div>
+        <div class="service"><span class="num">02</span><h3>内容系统与账号</h3><p>从定位、选题库到排版分发，建立稳定的内容生产线。</p><p class="who">适合：个人 IP、品牌账号</p></div>
+        <div class="service"><span class="num">03</span><h3>数字员工与自动化</h3><p>把重复工作交给可控的 AI 角色，减少人工接力。</p><p class="who">适合：小团队、业务负责人</p></div>
+      </div>
+      <p class="service-cta">想聊具体问题，在公众号「超维星河」后台留言。</p>
     </div>
   </section>
 

@@ -78,6 +78,10 @@ header.nav{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5
 .stats .n{font-family:var(--font-songti);font-size:2rem;color:var(--accent);letter-spacing:.05em;line-height:1}
 .stats .l{font-family:var(--font-sans);letter-spacing:.18em;font-size:.7rem;color:var(--muted);text-transform:uppercase;margin-top:8px}
 
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.download-all{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:11px 20px;font-family:var(--font-sans);font-size:.8125rem;letter-spacing:.06em;text-decoration:none;transition:background .3s,color .3s}
+.download-all:hover{background:var(--accent);color:#000}
+.download-all span{font-size:.68rem;opacity:.7;letter-spacing:.04em}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:48px 0 8px;padding-bottom:8px}
 .filters::-webkit-scrollbar{display:none}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;font-size:.8125rem;letter-spacing:.04em;cursor:pointer;transition:all var(--ease);white-space:nowrap}
@@ -90,15 +94,24 @@ header.nav{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5
 .filters-clear:hover{color:var(--accent);border-color:var(--accent)}
 .filters-hint{font-size:.75rem;letter-spacing:.08em;color:var(--muted4);margin:0 0 20px;display:none}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
-.card{display:block;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color var(--ease),transform var(--ease);color:inherit}
-.card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.card-visual{height:120px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border2);position:relative;overflow:hidden}
-.card-visual span{font-family:var(--font-serif);letter-spacing:.18em;font-size:1.05rem;color:rgba(201,150,123,.75);position:relative;z-index:1}
-.card-body{padding:18px 20px 20px}
-.card-meta{display:flex;justify-content:space-between;font-family:var(--font-sans);font-size:.7rem;letter-spacing:.08em;color:var(--muted3);text-transform:uppercase;margin-bottom:10px}
-.card-title{font-family:var(--font-songti);font-size:1.1rem;font-weight:400;letter-spacing:.04em;color:var(--text);margin-bottom:8px}
-.card-summary{font-family:var(--font-fangsong);font-size:.8125rem;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#0c0a09,#080808);border:1px solid var(--border2);border-radius:14px;padding:24px 22px 18px;transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,150,123,.55),transparent);opacity:.6}
+.card:hover{border-color:rgba(201,150,123,.5);transform:translateY(-3px);background:#0e0c0a}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.card-index{font-family:var(--font-serif);font-size:.72rem;letter-spacing:.14em;color:var(--muted4)}
+.card-cat{font-family:var(--font-sans);font-size:.64rem;letter-spacing:.1em;color:var(--muted3);border:1px solid var(--border2);border-radius:999px;padding:4px 10px;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.card-title{font-family:var(--font-songti);font-size:1.15rem;font-weight:400;letter-spacing:.04em;line-height:1.5;margin-bottom:10px}
+.card-title a{color:var(--text);text-decoration:none;transition:color var(--ease)}
+.card-title a:hover{color:var(--accent)}
+.card-summary{font-family:var(--font-fangsong);font-size:.84rem;line-height:1.8;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:20px;flex:1}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border2);padding-top:14px}
+.card-view{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.08em;color:var(--muted2);text-decoration:none;transition:color var(--ease)}
+.card-view:hover{color:var(--text)}
+.card-dl{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-sans);font-size:.7rem;letter-spacing:.04em;color:var(--accent);text-decoration:none;border:1px solid rgba(201,150,123,.35);border-radius:999px;padding:6px 12px;transition:background .3s,color .3s;white-space:nowrap}
+.card-dl:hover{background:var(--accent);color:#000}
+.card-dl span{color:inherit;opacity:.65;font-size:.64rem}
+.card-dl.disabled{color:var(--muted4);border-color:var(--border2);pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-family:var(--font-sans);font-size:.66rem;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
 .chip.gold{border-color:var(--amber);color:var(--amber)}
@@ -114,7 +127,7 @@ header.nav{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5
 .empty strong{display:block;color:var(--text);font-size:1.1rem;margin-bottom:10px}
 .empty button{margin-top:20px}
 
-.detail{padding:48px 0 100px}
+.detail{padding-top:48px;padding-bottom:100px}
 .crumb{font-family:var(--font-sans);font-size:.78rem;letter-spacing:.06em;color:var(--muted3);margin-bottom:24px}
 .crumb a{color:var(--muted2);border-bottom:1px solid var(--border);padding-bottom:1px;transition:color var(--ease)}
 .crumb a:hover{color:var(--accent)}
@@ -127,6 +140,10 @@ header.nav{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5
 .notice.amber{border:1px solid var(--amber);background:var(--amber-soft);color:#E8C68F}
 .notice.red{border:1px solid var(--red);background:var(--red-soft);color:#E3A9A9}
 .notice strong{color:var(--text)}
+.detail-section{border-top:1px solid var(--border2);padding:26px 0}
+.detail-section:first-of-type{border-top:none;padding-top:0}
+.detail-label{font-family:var(--font-sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted3);margin-bottom:12px}
+.detail-text{font-family:var(--font-fangsong);font-size:1rem;line-height:2.05;color:#CFC8C0;max-width:720px}
 .detail-grid{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:start}
 .md{font-family:var(--font-fangsong);color:#CFC8C0;line-height:2;font-size:.9375rem}
 .md h1,.md h2,.md h3,.md h4{font-family:var(--font-songti);color:var(--accent);font-weight:400;letter-spacing:.04em;margin:1.6em 0 .6em;line-height:1.5}
@@ -201,7 +218,7 @@ footer.bar{margin-top:100px;padding-top:32px;border-top:1px solid var(--border);
 @media(max-width:900px){.related-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.related-grid{grid-template-columns:1fr}}
 
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr;gap:40px}.side{position:static;order:-1}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr;gap:40px}.side{position:static}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}.section-container{padding:0 24px}.nav-inner{padding:0 24px}.filters{flex-wrap:nowrap;overflow-x:auto}.filters-hint{display:block}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -247,9 +264,8 @@ function debounce(fn, ms){ var t; return function(){ clearTimeout(t); t = setTim
 
 function statusChips(skill){
   var chips = [];
-  chips.push('<span class="chip">' + esc(skill.category) + "</span>");
   if (skill.featured) chips.push('<span class="chip accent">精选</span>');
-  if (skill.blocked) chips.push('<span class="chip gold">暂不公开</span>');
+  if (skill.blocked) chips.push('<span class="chip gold">整理中</span>');
   return chips.join("");
 }
 function cardVisual(skill){
@@ -320,7 +336,7 @@ function filtered(){
     if (state.category !== "全部" && s.category !== state.category) return false;
     if (state.mode === "hot" && !s.featured) return false;
     if (!q) return true;
-    return [s.name, s.summary, s.description, s.category, s.body].join(" ").toLowerCase().indexOf(q) !== -1;
+    return [s.name, s.title, s.summary, s.description, s.category].join(" ").toLowerCase().indexOf(q) !== -1;
   });
   if (state.mode === "latest") list = list.slice().sort(function(a, b){ return String(b.updatedAt).localeCompare(String(a.updatedAt)); });
   return list;
@@ -352,18 +368,18 @@ function renderList(){
     return;
   }
   grid.innerHTML = slice.map(function(s){
-    return '<button class="card" data-skill="' + esc(s.name) + '" aria-label="打开 ' + esc(s.name) + ' 详情">' +
-      cardVisual(s) +
-      '<div class="card-body">' +
-        '<div class="card-meta"><span>' + esc(s.updatedAt || "") + "</span><span>" + (s.blocked ? "暂不公开" : "方法正文") + "</span></div>" +
-        '<div class="card-title">' + esc(s.name) + "</div>" +
-        '<p class="card-summary">' + esc(s.summary || s.description || "") + "</p>" +
-        '<div class="chips">' + statusChips(s) + "</div>" +
-      "</div></button>";
+    var pos = list.indexOf(s) + 1;
+    var num = ("00" + pos).slice(-3);
+    var dl = s.download
+      ? '<a class="card-dl" href="' + esc(s.download) + '" download>下载 ZIP <span>' + fmtBytes(s.bytes) + '</span></a>'
+      : '<span class="card-dl disabled">' + (s.blocked ? "整理中" : "暂无文件") + '</span>';
+    return '<article class="card">' +
+      '<div class="card-top"><span class="card-index">' + num + '</span><span class="card-cat">' + esc(s.category) + '</span></div>' +
+      '<h3 class="card-title"><a href="#/skill/' + encodeURIComponent(s.name) + '">' + esc(s.title || s.name) + '</a></h3>' +
+      '<p class="card-summary">' + esc(s.summary || s.description || "") + '</p>' +
+      '<div class="card-actions"><a class="card-view" href="#/skill/' + encodeURIComponent(s.name) + '">查看作用 →</a>' + dl + '</div>' +
+    '</article>';
   }).join("");
-  grid.querySelectorAll(".card").forEach(function(card){
-    card.addEventListener("click", function(){ location.hash = "#/skill/" + encodeURIComponent(card.dataset.skill); });
-  });
   var extra = "";
   if (state.query.trim() || state.category !== "全部" || state.mode !== "all") extra = "（目录共 " + catalog.length + " 个）";
   var more = "";
@@ -381,6 +397,7 @@ function renderList(){
 function renderHome(){
   document.title = "技能库 · 江河 · 184 个可复用技能";
   var cats = categories();
+  var downloadable = catalog.filter(function(s){ return !!s.download; }).length;
   var pills = ['<button class="pill" data-mode="all" aria-pressed="false"><span class="dot"></span>全部</button>',
     '<button class="pill" data-mode="hot" aria-pressed="false"><span class="dot"></span>热门</button>',
     '<button class="pill" data-mode="latest" aria-pressed="false"><span class="dot"></span>最新</button>'];
@@ -390,12 +407,13 @@ function renderHome(){
     '<section class="skills-hero"><div class="section-container">' +
       '<p class="kicker">SKILL LIBRARY · 把方法沉淀成系统</p>' +
       "<h1>技能库</h1>" +
-      '<p class="lead">从内容生产、研究协作到团队管理与营销获客，一套沉淀下来的可复用工作方法。公开页展示方法正文，技能包与商用授权按需开放。</p>' +
-      '<div class="search" role="search"><input id="searchInput" type="search" placeholder="搜索技能名称、主题或正文…" aria-label="搜索技能" value="' + esc(state.query) + '"><button id="searchGo">搜索</button></div>' +
+      '<p class="lead">从内容生产、研究协作到团队管理与营销获客，一套沉淀下来的可复用工作方法。每个技能都可以免费下载，点开先看作用与适用场景。</p>' +
+      '<div class="search" role="search"><input id="searchInput" type="search" placeholder="搜索技能名称、主题或场景…" aria-label="搜索技能" value="' + esc(state.query) + '"><button id="searchGo">搜索</button></div>' +
+      '<div class="hero-actions"><a class="download-all" href="downloads/all-skills-public.zip" download>下载全部 ' + downloadable + ' 个技能 <span>ZIP · 约 1.3 MB</span></a></div>' +
       '<div class="stats">' +
         '<div><div class="n">' + catalog.length + '</div><div class="l">技能模块</div></div>' +
         '<div><div class="n">' + cats.length + '</div><div class="l">主题分类</div></div>' +
-        '<div><div class="n">' + featured + '</div><div class="l">人工精选</div></div>' +
+        '<div><div class="n">' + downloadable + '</div><div class="l">可免费下载</div></div>' +
       "</div>" +
     "</div></section>" +
     '<section style="padding:0 0 80px"><div class="section-container">' +
@@ -429,33 +447,35 @@ function renderDetail(name){
   var skill = null;
   for (var i = 0; i < catalog.length; i++) if (catalog[i].name === name){ skill = catalog[i]; break; }
   if (!skill){ app.innerHTML = '<div class="section-container detail"><p class="crumb"><a href="#/">← 技能库</a></p><h1>没有找到这个技能</h1><p class="detail-lead">它可能已被移除或改名。</p></div>'; return; }
-  document.title = skill.name + " · 技能库";
+  document.title = (skill.title || skill.name) + " · 技能库";
   var blocked = !!skill.blocked;
   var notice = blocked
-    ? '<div class="notice amber"><strong>这项方法暂不公开全文。</strong>可以先看简介；完整内容与配套文件按授权逐步开放。</div>'
+    ? '<div class="notice amber"><strong>这个技能还在整理中。</strong>目前只展示作用与适用场景，下载稍后开放。</div>'
     : "";
-  var bodyHtml = blocked
-    ? '<p class="detail-lead">' + esc(skill.description || skill.summary || "") + "</p>"
-    : '<article class="md">' + mdToHtml(skill.body || "") + "</article>";
+  var dlCard = skill.download
+    ? '<div class="side-card"><h4>免费下载</h4><p class="sub">ZIP · ' + fmtBytes(skill.bytes) + '</p><a class="btn-primary" href="' + esc(skill.download) + '" download>下载这个技能</a><p class="side-tip">下载后解压，把技能文件夹放进你的技能目录即可使用。</p></div>'
+    : '<div class="side-card"><h4>暂不提供下载</h4><p class="side-tip">这个技能还在整理中，稍后开放。</p></div>';
   var related = catalog.filter(function(s){ return s.category === skill.category && s.name !== skill.name; }).slice(0, 4);
   var relatedHtml = related.length
     ? '<section class="related"><h4>同类方法</h4><div class="related-grid">' + related.map(function(r){
-        return '<a href="#/skill/' + encodeURIComponent(r.name) + '"><div class="rn">' + esc(r.name) + '</div><div class="rc">' + esc(r.category) + "</div></a>";
+        return '<a href="#/skill/' + encodeURIComponent(r.name) + '"><div class="rn">' + esc(r.title || r.name) + '</div><div class="rc">' + esc(r.category) + "</div></a>";
       }).join("") + "</div></section>"
     : "";
+  var chips = statusChips(skill);
   app.innerHTML =
     '<div class="section-container detail">' +
       '<p class="crumb"><a href="#/">← 技能库</a><span>&nbsp;&nbsp;/&nbsp;&nbsp;' + esc(skill.category) + "</span></p>" +
-      '<p class="detail-kicker">— ' + esc(skill.category) + " / SKILL MODULE</p>" +
-      "<h1>" + esc(skill.name) + "</h1>" +
-      (blocked ? "" : '<p class="detail-lead">' + esc(skill.description || skill.summary || "") + "</p>") +
-      '<div class="detail-meta"><span>更新 ' + esc(skill.updatedAt || "未知") + "</span><span>分类 " + esc(skill.category) + "</span><span>" + (blocked ? "暂不公开" : "公开正文") + "</span></div>" +
-      '<div class="detail-chips">' + statusChips(skill) + "</div>" +
+      '<p class="detail-kicker">— ' + esc(skill.category) + " / SKILL</p>" +
+      "<h1>" + esc(skill.title || skill.name) + "</h1>" +
+      '<div class="detail-meta"><span>更新 ' + esc(skill.updatedAt || "未知") + "</span><span>分类 " + esc(skill.category) + "</span><span>" + (skill.download ? "可免费下载" : "整理中") + "</span></div>" +
+      (chips ? '<div class="detail-chips">' + chips + "</div>" : "") +
       '<div class="detail-grid">' +
-        '<div class="detail-main">' + notice + bodyHtml + "</div>" +
-        '<aside class="side">' +
-          '<div class="side-card"><h4>获取技能包</h4><p class="sub">脚本、模板与配套文件按授权开放。</p><a class="btn-primary" href="index.html#contact" style="text-align:center;text-decoration:none">联系作者 →</a><p class="side-tip">公开页展示方法正文；技能包不在本站直接分发。</p></div>' +
-          '<div class="side-card"><h4>使用边界</h4><p class="side-tip">方法用于个人学习与工作参考。涉及第三方平台、账号与数据时，请先确认授权与隐私边界。</p></div>' +
+        '<div class="detail-main">' + notice +
+          '<section class="detail-section"><p class="detail-label">作用</p><p class="detail-text">' + esc(skill.summary || skill.description || "") + '</p></section>' +
+          '<section class="detail-section"><p class="detail-label">适用场景</p><p class="detail-text">' + esc(skill.description || "") + '</p></section>' +
+        "</div>" +
+        '<aside class="side">' + dlCard +
+          '<div class="side-card"><h4>想让我帮你落地？</h4><p class="side-tip">内容系统、AI 工作流、数字员工，可以找我做。</p><a class="btn-primary" href="index.html#contact" style="text-align:center;text-decoration:none;margin-top:14px">联系我 →</a></div>' +
         "</aside>" +
       "</div>" +
       relatedHtml +
