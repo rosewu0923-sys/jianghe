@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#000000"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23C9967B' stroke-width='2'/%3E%3C/svg%3E"/>
+<title>江河 · 一人公司 · AI 工作流与技能库</title>
+<meta name="description" content="江河，IT 背景，一人公司与超级个体实践者。一个人，一套 AI 工作流，就是一家公司。运营多品牌内容矩阵，沉淀 184 个可复用技能。"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Serif+SC:wght@400;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#000;
+  --bg2:#0a0a0a;
+  --accent:#C9967B;
+  --text:#FAF9F6;
+  --muted:#888;
+  --muted2:#666;
+  --muted3:#555;
+  --muted4:#444;
+  --border:#333;
+  --border2:#1a1a1a;
+  --container:1200px;
+  --section:120px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+  --font-display:"Ma Shan Zheng","Kaiti SC","STKaiti","楷体","KaiTi",cursive;
+  --font-serif:"Cinzel","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --font-songti:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-heiti:"PingFang SC","Heiti SC","Microsoft YaHei",sans-serif;
+  --font-fangsong:"FangSong","STFangsong","仿宋","Noto Serif SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+canvas#stars{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100vh}
+.section-container{max-width:var(--container);margin:0 auto;padding:0 40px}
+.label{font-family:var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:.75rem;font-weight:500}
+h2{font-family:var(--font-serif);letter-spacing:.15em;text-transform:uppercase;color:var(--text);font-size:clamp(1.5rem,4vw,2.5rem);font-weight:400;line-height:1.2}
+h2,h3,.stat-value,.timeline-year,.beliefs-quote{color:var(--accent)}
+h3{font-family:var(--font-sans);letter-spacing:.02em;color:var(--accent);font-size:clamp(1rem,2vw,1.25rem);font-weight:500;line-height:1.4}
+.btn-primary{border:1px solid var(--text);background:var(--text);color:var(--bg);font-family:var(--font-sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background var(--ease),color var(--ease);align-items:center;gap:8px;padding:12px 32px;font-size:.875rem;font-weight:500;text-decoration:none;display:inline-flex}
+.btn-primary:hover{background:rgba(250,249,246,.85)}
+.btn-outline{border:1px solid var(--border);color:var(--text);font-family:var(--font-sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color var(--ease),color var(--ease),background var(--ease);background:transparent;align-items:center;gap:8px;padding:12px 32px;font-size:.875rem;font-weight:500;text-decoration:none;display:inline-flex}
+.btn-outline:hover{border-color:var(--text);background:rgba(250,249,246,.05)}
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:0 40px}
+.hero .label{margin-bottom:32px}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.5rem,8vw,5.5rem);font-weight:400;letter-spacing:.15em;line-height:1.2;color:var(--accent);margin-bottom:1.5rem}
+.hero h1 .name{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,4vw,3rem);letter-spacing:.3em;margin-top:.5rem}
+.hero .tagline{font-family:var(--font-songti);font-size:clamp(.875rem,2vw,1.125rem);font-weight:400;letter-spacing:.08em;color:#a3a3a3;max-width:640px;line-height:2;margin-bottom:3rem;white-space:pre-line}
+.hero .divider{width:1px;height:60px;background:var(--border);margin-bottom:3rem}
+.hero .stats{display:flex;gap:clamp(40px,8vw,120px);flex-wrap:wrap;justify-content:center;margin-bottom:4rem}
+.hero .stats>div{text-align:center}
+.hero .stat-value{font-family:var(--font-songti);font-size:clamp(1.75rem,4vw,3rem);font-weight:400;letter-spacing:.05em;line-height:1;margin-bottom:8px}
+.hero .stats .label{letter-spacing:.2em}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.hero .scroll-down{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--muted);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+
+/* 公开入口 */
+.entry{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 0}
+.entry p{font-family:var(--font-songti);font-size:clamp(.9375rem,2vw,1.0625rem);line-height:1.9;color:var(--muted);margin-bottom:16px;max-width:720px}
+.entry .links{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.entry .links a.hot{font-family:var(--font-songti);font-size:.9375rem;letter-spacing:.08em;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.entry .links a.cold{font-size:.8125rem;letter-spacing:.1em;color:var(--muted2);text-decoration:none}
+
+/* 通用 section */
+section.block{border-top:1px solid var(--border);padding:var(--section) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:16px}
+.sec-head .label{margin-bottom:16px}
+
+/* 精选项目 */
+.projects .carousel{position:relative;margin-bottom:48px}
+.projects .frame{width:100%;aspect-ratio:16/9;background:var(--bg2);border:1px solid var(--border);position:relative;overflow:hidden}
+.projects .frame .p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity .6s var(--ease),transform 6s linear}
+.projects .frame .p-img.ready{opacity:1;transform:scale(1)}
+.projects .frame .p-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.04) 55%,rgba(0,0,0,.78) 100%);pointer-events:none;z-index:1}
+.projects .frame .p-name{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(18px,4vw,44px);z-index:2;font-family:var(--font-songti);font-size:clamp(1.75rem,5vw,4rem);font-weight:400;letter-spacing:.18em;color:#F1DCCB;text-shadow:0 2px 30px rgba(0,0,0,.6);transition:opacity .4s var(--ease)}
+.projects .frame .p-tag{position:absolute;top:20px;left:20px;padding:5px 12px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#d8d2c8;font-family:var(--font-heiti);z-index:2}
+.projects .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;background:transparent;border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color var(--ease)}
+.projects .nav-btn:hover{border-color:var(--text)}
+.projects .nav-btn.prev{left:-20px}
+.projects .nav-btn.next{right:-20px}
+.projects .info{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}
+.projects .info .label{color:var(--muted3);margin-bottom:10px}
+.projects .info .sub{font-family:var(--font-songti);font-size:clamp(.9375rem,1.6vw,1.125rem);letter-spacing:.12em;color:var(--text);line-height:1.8}
+.projects .info #pDesc{color:var(--muted);line-height:2;font-size:.9375rem;font-family:var(--font-fangsong)}
+.projects .dots{display:flex;gap:8px;align-items:center;margin-top:40px}
+.projects .dots button{width:8px;height:2px;background:var(--border);border:none;cursor:pointer;transition:all var(--ease);padding:0}
+.projects .dots button.on{width:32px;background:var(--text)}
+@media (max-width:640px){.projects .info{grid-template-columns:1fr}}
+
+/* 信念 */
+.beliefs .grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.beliefs .cell{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 40px;transition:background .3s var(--ease)}
+.beliefs .cell:hover{background:rgba(201,150,123,.04)}
+.beliefs .cell .num{font-size:.75rem;letter-spacing:.2em;color:var(--muted4);margin-bottom:20px}
+.beliefs .cell h3{font-family:var(--font-songti);font-size:clamp(1rem,2vw,1.375rem);font-weight:400;letter-spacing:.1em;color:var(--accent);margin-bottom:20px}
+.beliefs .cell p.body{margin-bottom:24px;font-size:.9375rem;line-height:2;font-family:var(--font-fangsong);color:var(--muted)}
+.beliefs .cell p.quote{font-family:var(--font-songti);font-size:.8125rem;font-weight:400;letter-spacing:.05em;color:var(--muted2);font-style:italic}
+@media (max-width:640px){.beliefs .grid{grid-template-columns:1fr}}
+
+/* 路线 / 时间线 */
+.timeline .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--border);padding-top:48px}
+.timeline .node .year{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2.25rem);letter-spacing:.15em;color:var(--accent);margin-bottom:16px}
+.timeline .node h3{margin-bottom:12px}
+.timeline .node p{font-family:var(--font-fangsong);color:var(--muted);line-height:2;font-size:.9375rem}
+@media (max-width:768px){.timeline .nodes{grid-template-columns:1fr}}
+
+/* 定位说明 */
+.position .about{display:grid;grid-template-columns:180px 1fr;gap:56px;align-items:center;border-top:1px solid var(--border);padding-top:64px}
+.position .mark{font-family:var(--font-songti);font-size:clamp(3rem,6vw,5rem);line-height:1.05;letter-spacing:.18em;color:rgba(201,150,123,.24);writing-mode:vertical-rl;justify-self:center}
+.position .inner{max-width:44rem;text-align:left;font-family:var(--font-fangsong);color:var(--muted);line-height:2.1;font-size:clamp(.9375rem,2vw,1.0625rem)}
+.position .inner .label{display:block;margin-bottom:20px;font-family:var(--font-sans);color:var(--muted3)}
+@media (max-width:768px){.position .about{grid-template-columns:1fr;gap:24px}.position .mark{writing-mode:horizontal-tb;font-size:3rem;justify-self:start}}
+
+/* 联系 */
+.contact .quote{max-width:800px;margin-bottom:80px;font-family:var(--font-songti);font-size:clamp(1.125rem,3vw,2rem);font-weight:400;letter-spacing:.05em;color:var(--accent);line-height:2}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact .contact-line{font-family:var(--font-songti);font-size:clamp(1.05rem,2vw,1.35rem);color:var(--accent);line-height:2;max-width:420px;margin-bottom:18px}
+.contact .contact-note{font-size:.875rem;line-height:2;max-width:380px;font-family:var(--font-fangsong);color:var(--muted2)}
+.contact .brands{list-style:none}
+.contact .brands li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 0;border-bottom:1px solid var(--border2)}
+.contact .brands .name{font-family:var(--font-heiti);font-size:.9375rem;font-weight:500;letter-spacing:.05em;color:var(--accent)}
+.contact .brands .role{font-size:.8125rem;letter-spacing:.05em;color:var(--muted3);text-align:right}
+@media (max-width:640px){.contact .grid{grid-template-columns:1fr;gap:48px}}
+
+footer .bar{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer .bar .label{color:var(--muted4)}
+footer .bar .label.quote{font-family:var(--font-songti)}
+
+@media (max-width:720px){
+  .section-container{padding:0 24px}
+  .hero{padding:0 24px}
+  .projects .nav-btn.prev{left:0}
+  .projects .nav-btn.next{right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <section class="hero">
+    <p class="label" style="letter-spacing:.2em">IT 出身 · 正在实践一人公司 · 多品牌内容矩阵 · AI 应用</p>
+    <h1>一人公司<span class="name">江河</span></h1>
+    <p class="tagline">我在用 AI 搭一家一人公司。
+把做过的事，沉淀成下次能直接用的方法。</p>
+    <div class="divider"></div>
+    <div class="stats">
+      <a href="skills.html" style="text-decoration:none"><div><p class="stat-value">184</p><p class="label">技能模块 →</p></div></a>
+      <div><p class="stat-value">22</p><p class="label">主题分类</p></div>
+      <a href="#projects" style="text-decoration:none"><div><p class="stat-value">5</p><p class="label">品牌矩阵 →</p></div></a>
+    </div>
+    <div class="cta">
+      <a href="#projects" class="btn-primary">探索作品 →</a>
+      <a href="skills.html" class="btn-outline">技能库 →</a>
+    </div>
+    <a href="#projects" class="scroll-down" aria-label="向下滚动"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  </section>
+
+  <section class="entry">
+    <div class="section-container">
+      <p>江河 · 一人公司 · 多品牌内容矩阵 —— 公开介绍、技能库与品牌入口如下。</p>
+      <div class="links">
+        <a href="skills.html" class="hot">技能库 · 184 个可复用技能 →</a>
+        <a href="#projects" class="hot">品牌矩阵 →</a>
+        <a href="#about" class="cold">关于江河</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block projects" id="projects">
+    <div class="section-container">
+      <div class="sec-head">
+        <div><p class="label" style="margin-bottom:16px">精选</p><h2>精选项目</h2></div>
+        <p class="label" style="color:#555" id="pCounter">01 / 08</p>
+      </div>
+      <div class="carousel">
+        <div class="frame">
+          <img class="p-img" id="pImg" src="assets/cover-01-chaowei.jpg" alt="超维星河项目封面"/>
+          <div class="p-shade"></div>
+          <p class="p-name" id="pName">超维星河</p>
+          <span class="p-tag" id="pTag">AI TECH</span>
+        </div>
+        <button class="nav-btn prev" aria-label="上一个" id="pPrev"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="nav-btn next" aria-label="下一个" id="pNext"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="info">
+        <div><p class="label">项目</p><p class="sub" id="pSub">AI 科技 · 应用 · 数字员工</p></div>
+        <div><p class="label">简介</p><p id="pDesc">AI 科技、应用、产品与数字员工：Agent、AI 工具、硬件、实战案例与工作流。</p></div>
+      </div>
+      <div class="dots" id="pDots"></div>
+    </div>
+  </section>
+
+  <section class="block beliefs" id="beliefs">
+    <div class="section-container">
+      <div style="margin-bottom:80px"><p class="label" style="margin-bottom:16px">信念</p><h2>我的信念</h2></div>
+      <div class="grid">
+        <div class="cell"><p class="num">01</p><h3>一个人也能跑通</h3><p class="body">先靠一个人把流程跑通，再决定要不要组队。AI 负责重复劳动，人负责方向与决策。</p><p class="quote">"把 AI 用成一支团队。"</p></div>
+        <div class="cell"><p class="num">02</p><h3>先验证，再扩张</h3><p class="body">把想法拆成最小实验，用真实数据说话。有人愿意付费，才算走通了第一步。</p><p class="quote">"用数据检验，而非把规划当完成。"</p></div>
+        <div class="cell"><p class="num">03</p><h3>公开价值，交付系统</h3><p class="body">公开讲清价值与方法，付费交付能直接部署的工作系统、模板与支持，不靠夸大卖课。</p><p class="quote">"公开价值，付费交付系统。"</p></div>
+        <div class="cell"><p class="num">04</p><h3>事实优先，观点有据</h3><p class="body">观点必须有事实支撑，未核验的宁可删去或标注，也不编数据、编案例。</p><p class="quote">"不确定，就标出来。"</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block timeline" id="timeline">
+    <div class="section-container">
+      <div class="sec-head"><div><p class="label" style="margin-bottom:16px">路径</p><h2>从技术到一人公司</h2></div></div>
+      <div class="nodes">
+        <div class="node"><p class="year">起点</p><h3>技术底座</h3><p>IT 背景与内容能力，长期在技术与内容之间积累。</p></div>
+        <div class="node"><p class="year">现在</p><h3>一人公司</h3><p>单人运营，以 AI 为杠杆搭建内容生产、营销获客与数字员工系统。</p></div>
+        <div class="node"><p class="year">下一程</p><h3>验证变现</h3><p>验证 AI 内容生产数字员工，建立现金流，长期沉淀客户、渠道与产品资产。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block position" id="about">
+    <div class="section-container">
+      <div class="about">
+        <div class="mark" aria-hidden="true">江河</div>
+        <div class="inner"><span class="label">关于</span>江河，具备 IT 背景，正在探索以 AI 为杠杆的一人公司与超级个体，搭建内容生产、营销获客和数字员工系统。运营超维星河、伍江河、纵横财察、嘻嘻和妈妈、厘子养心五个差异化品牌，沉淀 184 个可复用技能，覆盖从内容生产、研究协作到团队管理的完整工作流。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="section-container">
+      <div class="quote">一个人的公司，靠的不是更努力，而是把 AI 用成一套可复用的系统。</div>
+      <div class="grid">
+        <div class="col">
+          <p class="label" style="margin-bottom:20px">联系</p>
+          <p class="contact-line">合作、咨询或交流，欢迎在公众号「超维星河」后台留言。</p>
+          <p class="contact-note">五个品牌的内容与方法，也会陆续汇总到这里。</p>
+        </div>
+        <div class="col">
+          <p class="label" style="margin-bottom:20px">五个品牌</p>
+          <ul class="brands">
+            <li><span class="name">超维星河</span><span class="role">AI 科技 · 数字员工</span></li>
+            <li><span class="name">伍江河</span><span class="role">商业洞察 · 真人 IP</span></li>
+            <li><span class="name">纵横财察</span><span class="role">公司研究 · 财富逻辑</span></li>
+            <li><span class="name">嘻嘻和妈妈</span><span class="role">母婴 · 女性成长</span></li>
+            <li><span class="name">厘子养心</span><span class="role">家庭健康 · 生活知识</span></li>
+          </ul>
+        </div>
+      </div>
+      <footer>
+        <div class="bar">
+          <p class="label">© 2026 江河。AI 建造，一人公司。</p>
+          <p class="label quote">把方法沉淀成系统，把系统沉淀成资产。</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // —— 星空背景 ——
+  var cv = document.getElementById("stars");
+  var ctx = cv.getContext("2d");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var stars = [];
+  function resizeStars(){
+    cv.width = window.innerWidth * dpr;
+    cv.height = window.innerHeight * dpr;
+    stars = [];
+    var count = Math.min(180, Math.floor(window.innerWidth * window.innerHeight / 11000));
+    for (var i = 0; i < count; i++){
+      stars.push({
+        x: Math.random() * cv.width,
+        y: Math.random() * cv.height,
+        r: (0.3 + Math.random() * 0.9) * dpr,
+        base: 0.12 + Math.random() * 0.28,
+        amp: 0.04 + Math.random() * 0.16,
+        spd: 0.0005 + Math.random() * 0.0015,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  function frameStars(t){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      var a = s.base + Math.sin(t * s.spd + s.ph) * s.amp;
+      if (a < 0.02) a = 0.02;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(240,238,232," + a.toFixed(3) + ")";
+      ctx.fill();
+    }
+    if (!reduced) requestAnimationFrame(frameStars);
+  }
+  resizeStars();
+  window.addEventListener("resize", function(){ resizeStars(); if (reduced) frameStars(0); });
+  if (reduced) frameStars(0); else requestAnimationFrame(frameStars);
+
+  // —— 精选项目轮播 ——
+  var projects = [
+    { name:"超维星河", tag:"AI TECH", sub:"AI 科技 · 应用 · 数字员工", desc:"AI 科技、应用、产品与数字员工：Agent、AI 工具、硬件、实战案例与工作流。", img:"assets/cover-01-chaowei.jpg" },
+    { name:"伍江河", tag:"INSIGHT", sub:"真人商业洞察 IP", desc:"看懂 AI 时代的财富与机会，用人的判断和故事讲清产业机制，而非堆工具教程。", img:"assets/cover-02-wujianghe.jpg" },
+    { name:"纵横财察", tag:"FINANCE", sub:"商业变化背后的财富逻辑", desc:"公司事件、财报、商业模式与产业竞争，用研究证据讲清成本、利润与议价权。", img:"assets/cover-03-caicha.jpg" },
+    { name:"嘻嘻和妈妈", tag:"FAMILY", sub:"母婴与女性双成长", desc:"科学育儿、真实家庭生活与妈妈成长，保护儿童与家庭隐私，不虚构经历。", img:"assets/cover-04-family.jpg" },
+    { name:"厘子养心", tag:"WELLNESS", sub:"家庭健康养生 · 生活知识", desc:"奶奶一家的手绘故事与健康生活知识，严谨健康核查，不承诺疗效。", img:"assets/cover-05-lizi.jpg" },
+    { name:"技能库", tag:"SKILLS", sub:"184 个可复用技能 · 22 个主题", desc:"从内容生产、研究协作到团队管理，一套沉淀下来的可复用工作方法。", img:"assets/cover-06-skills.jpg" },
+    { name:"AI 数字员工", tag:"PRODUCT", sub:"内容生产 · 营销获客", desc:"把内容生产与营销获客做成可复用的数字员工，正在研发与验证中。", img:"assets/cover-07-agent.jpg" },
+    { name:"一人公司雷达", tag:"RADAR", sub:"全球一人公司变现研究", desc:"只保留有付费证据、可复现的一人公司案例，输出低成本的验证实验。", img:"assets/cover-08-radar.jpg" }
+  ];
+  var idx = 0;
+  var pImg = document.getElementById("pImg");
+  var pName = document.getElementById("pName");
+  var pTag = document.getElementById("pTag");
+  var pSub = document.getElementById("pSub");
+  var pDesc = document.getElementById("pDesc");
+  var pCounter = document.getElementById("pCounter");
+  var pDots = document.getElementById("pDots");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  var coverToken = 0;
+  function setCover(p){
+    var token = ++coverToken;
+    pImg.classList.remove("ready");
+    var loader = new Image();
+    loader.onload = function(){
+      if (token !== coverToken) return;
+      pImg.src = p.img;
+      pImg.alt = p.name + "项目封面";
+      requestAnimationFrame(function(){ if (token === coverToken) pImg.classList.add("ready"); });
+    };
+    loader.src = p.img;
+  }
+  function render(){
+    var p = projects[idx];
+    pName.style.opacity = "0";
+    setTimeout(function(){
+      pName.textContent = p.name;
+      pName.style.opacity = "1";
+    }, 180);
+    setCover(p);
+    pTag.textContent = p.tag;
+    pSub.textContent = p.sub;
+    pDesc.textContent = p.desc;
+    pCounter.textContent = pad(idx + 1) + " / " + pad(projects.length);
+    var dots = pDots.querySelectorAll("button");
+    dots.forEach(function(d, i){ d.classList.toggle("on", i === idx); d.setAttribute("aria-label", "跳转到第 " + (i + 1) + " 项"); });
+  }
+  function go(n){ idx = (n + projects.length) % projects.length; render(); }
+  var autoTimer = null;
+  function startAuto(){
+    stopAuto();
+    autoTimer = setInterval(function(){ if (!document.hidden) go(idx + 1); }, 7000);
+  }
+  function stopAuto(){
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+  }
+  projects.forEach(function(p){ var pre = new Image(); pre.src = p.img; });
+  for (var i = 0; i < projects.length; i++){
+    (function(i){
+      var b = document.createElement("button");
+      b.setAttribute("aria-label", "跳转到第 " + (i + 1) + " 项");
+      b.addEventListener("click", function(){ idx = i; render(); startAuto(); });
+      pDots.appendChild(b);
+    })(i);
+  }
+  document.getElementById("pPrev").addEventListener("click", function(){ go(idx - 1); startAuto(); });
+  document.getElementById("pNext").addEventListener("click", function(){ go(idx + 1); startAuto(); });
+  var carousel = document.querySelector(".projects .carousel");
+  carousel.addEventListener("mouseenter", stopAuto);
+  carousel.addEventListener("mouseleave", startAuto);
+  carousel.addEventListener("focusin", stopAuto);
+  carousel.addEventListener("focusout", startAuto);
+  render();
+  startAuto();
+})();
+</script>
+</body>
+</html>
+
