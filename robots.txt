@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rosewu0923-sys.github.io/jianghe/sitemap.xml
