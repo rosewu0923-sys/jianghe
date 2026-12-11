@@ -366,6 +366,7 @@ footer .bar .label.quote{font-family:var(--font-songti)}
   var autoTimer = null;
   function startAuto(){
     stopAuto();
+    if (reduced) return;
     autoTimer = setInterval(function(){ if (!document.hidden) go(idx + 1); }, 7000);
   }
   function stopAuto(){
