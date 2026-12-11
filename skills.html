@@ -48,6 +48,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-si
 ::selection{background:rgba(201,150,123,.35);color:#fff}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.loading{padding:140px 40px;text-align:center;color:var(--muted2);font-size:.875rem;letter-spacing:.12em}
 canvas#stars{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
 main{position:relative;z-index:1;min-height:100vh}
 .section-container{max-width:var(--container);margin:0 auto;padding:0 40px}
@@ -205,7 +206,8 @@ footer.bar{margin-top:100px;padding-top:32px;border-top:1px solid var(--border);
   </div>
 </header>
 <main>
-  <div id="app"></div>
+  <div id="app"><div class="loading">正在载入技能库…</div></div>
+  <noscript><p class="loading">技能库需要 JavaScript 才能浏览，请在浏览器设置中开启后刷新页面。</p></noscript>
   <footer class="bar" style="max-width:1200px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px"><span>© 2026 江河 · AI 建造</span><span>把方法沉淀成系统</span></footer>
 </main>
 
