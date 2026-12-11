@@ -41,6 +41,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+::selection{background:rgba(201,150,123,.35);color:#fff}
+section[id]{scroll-margin-top:70px}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 canvas#stars{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
@@ -54,6 +56,14 @@ h3{font-family:var(--font-sans);letter-spacing:.02em;color:var(--accent);font-si
 .btn-primary:hover{background:rgba(250,249,246,.85)}
 .btn-outline{border:1px solid var(--border);color:var(--text);font-family:var(--font-sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color var(--ease),color var(--ease),background var(--ease);background:transparent;align-items:center;gap:8px;padding:12px 32px;font-size:.875rem;font-weight:500;text-decoration:none;display:inline-flex}
 .btn-outline:hover{border-color:var(--text);background:rgba(250,249,246,.05)}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid transparent;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.site-nav.scrolled{background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-bottom-color:var(--border2)}
+.site-nav .nav-brand{display:flex;align-items:baseline;gap:10px;font-family:var(--font-songti);font-size:1rem;letter-spacing:.2em;color:var(--text);text-decoration:none}
+.site-nav .nav-brand span{font-family:var(--font-sans);font-size:.625rem;letter-spacing:.24em;color:var(--muted3)}
+.site-nav nav{display:flex;gap:26px}
+.site-nav nav a{font-size:.75rem;letter-spacing:.16em;color:var(--muted);text-decoration:none;transition:color .3s}
+.site-nav nav a:hover{color:var(--text)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
 /* Hero */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:0 40px}
 .hero .label{margin-bottom:32px}
@@ -144,6 +154,9 @@ footer .bar .label.quote{font-family:var(--font-songti)}
 @media (max-width:720px){
   .section-container{padding:0 24px}
   .hero{padding:0 24px}
+  .site-nav{padding:14px 20px}
+  .site-nav nav{gap:14px}
+  .site-nav .nav-brand span{display:none}
   .projects .nav-btn.prev{left:0}
   .projects .nav-btn.next{right:0}
 }
@@ -155,6 +168,15 @@ footer .bar .label.quote{font-family:var(--font-songti)}
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<header class="site-nav" id="siteNav">
+  <a class="nav-brand" href="index.html">江河<span>JIANGHE</span></a>
+  <nav aria-label="主导航">
+    <a href="#projects">项目</a>
+    <a href="#beliefs">信念</a>
+    <a href="skills.html">技能库</a>
+    <a href="#contact">联系</a>
+  </nav>
+</header>
 <main>
   <section class="hero">
     <p class="label" style="letter-spacing:.2em">IT 出身 · 正在实践一人公司 · 多品牌内容矩阵 · AI 应用</p>
@@ -391,6 +413,11 @@ footer .bar .label.quote{font-family:var(--font-songti)}
   carousel.addEventListener("focusout", startAuto);
   render();
   startAuto();
+
+  var siteNav = document.getElementById("siteNav");
+  function onNavScroll(){ siteNav.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onNavScroll, { passive: true });
+  onNavScroll();
 })();
 </script>
 </body>
